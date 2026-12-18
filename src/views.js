@@ -32,8 +32,8 @@
     },
     {
       time: "3:40PM",
-      title: "Game 1 — Word scramble",
-      detail: "Rebus puzzles · Tournament",
+      title: "Game 1 — Sabi",
+      detail: "Guess what the crowd said · the more popular, the more it’s worth",
       duration: "30 min",
     },
     {
@@ -44,8 +44,8 @@
     },
     {
       time: "4:25PM",
-      title: "Game 2 — Company Quiz",
-      detail: "10 to 15 questions · AIENAI, values, WoW",
+      title: "Game 2 — Memory Match",
+      detail: "Flip and pair the tiles · the grid grows, the peek gets shorter",
       duration: "25 min",
     },
     {
