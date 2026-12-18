@@ -474,7 +474,7 @@ body {
   bottom: 18px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   z-index: 3;
   font-family: var(--pixel);
   font-size: 10px;
@@ -495,31 +495,19 @@ body {
   cursor: pointer;
 }
 
-.sound-shuffle {
-  padding: 6px;
-}
-
-/* Padding takes the 23x26 icon to a 35x38 target without scaling the art,
-   which has to stay at 1 unit = 1px to keep its edges crisp. */
+/* Padding grows the tap target without moving the text off the shared
+   baseline. Wide enough that SOUND ON and SOUND OFF don't shift SHUFFLE when
+   the label changes length. */
+.sound-shuffle,
 .sound-toggle {
-  display: block;
   padding: 6px;
-  color: var(--muted);
 }
 
-.sound-icon {
-  display: block;
-  fill: currentColor;
+.sound-toggle {
+  min-width: 10.5em;
+  text-align: right;
 }
 
-.sound-toggle .icon-on,
-.sound-toggle.is-on .icon-muted {
-  display: none;
-}
-
-.sound-toggle.is-on .icon-on {
-  display: inline;
-}
 
 .sound-shuffle.is-current,
 .sound-toggle.is-on {
@@ -656,33 +644,16 @@ body {
 </div>
 
 <!-- Outside both views, like the logo, so it stays reachable on the countdown
-     and the run of show alike. Shuffle sits left of the note so the note keeps
-     the corner, where a pointer lands without aiming. -->
+     and the run of show alike. -->
 <div class="sound" role="group" aria-label="Music">
   <!-- An action, not a toggle: every press jumps to a random track. It lights
        once used to show the playlist is now in random order. -->
   <button class="sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
-  <!-- One toggle on a 23x26 pixel grid, drawn at 1 unit = 1px so every edge
-       lands on a device pixel. Crossed is muted and is the default, which is
-       the honest reading if sound.js never runs; the plain note is playing.
-       The muted note has a one-unit channel cut round the slash so the slash
-       reads as a separate stroke in the same colour. -->
-  <button class="sound-toggle" type="button" data-sound aria-pressed="false" aria-label="Music">
-    <svg class="sound-icon" viewBox="0 0 23 26" width="23" height="26" shape-rendering="crispEdges" aria-hidden="true">
-      <defs>
-        <path id="note" d="M8 0H23V24H21V7H10V16H8Z M2 16H10V18H2Z M0 18H2V24H0Z M4 18H10V20H4Z M2 20H10V24H2Z M2 24H8V26H2Z M15 16H21V18H15Z M13 18H15V24H13Z M17 18H21V20H17Z M15 20H21V24H15Z M15 24H21V26H15Z"/>
-        <mask id="note-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="26">
-          <rect width="23" height="26" fill="#fff"/>
-          <path d="M-1 1h4v4h-4Z M0 2h4v4h-4Z M1 3h4v4h-4Z M2 4h4v4h-4Z M3 5h4v4h-4Z M4 6h4v4h-4Z M5 7h4v4h-4Z M6 8h4v4h-4Z M7 9h4v4h-4Z M8 10h4v4h-4Z M9 11h4v4h-4Z M10 12h4v4h-4Z M11 13h4v4h-4Z M12 14h4v4h-4Z M13 15h4v4h-4Z M14 16h4v4h-4Z M15 17h4v4h-4Z M16 18h4v4h-4Z M17 19h4v4h-4Z M18 20h4v4h-4Z M19 21h4v4h-4Z M20 22h4v4h-4Z" fill="#000"/>
-        </mask>
-      </defs>
-      <g class="icon-muted">
-        <use href="#note" mask="url(#note-cut)"/>
-        <path d="M0 2h2v2h-2Z M1 3h2v2h-2Z M2 4h2v2h-2Z M3 5h2v2h-2Z M4 6h2v2h-2Z M5 7h2v2h-2Z M6 8h2v2h-2Z M7 9h2v2h-2Z M8 10h2v2h-2Z M9 11h2v2h-2Z M10 12h2v2h-2Z M11 13h2v2h-2Z M12 14h2v2h-2Z M13 15h2v2h-2Z M14 16h2v2h-2Z M15 17h2v2h-2Z M16 18h2v2h-2Z M17 19h2v2h-2Z M18 20h2v2h-2Z M19 21h2v2h-2Z M20 22h2v2h-2Z M21 23h2v2h-2Z"/>
-      </g>
-      <use class="icon-on" href="#note"/>
-    </svg>
-  </button>
+  <!-- One button that names the current state and flips it when pressed. The
+       state is in the text, so there is no aria-pressed: a label that changes
+       alongside a pressed state reads twice. Marked up OFF, which is the
+       honest reading if sound.js never runs. -->
+  <button class="sound-toggle" type="button" data-sound>SOUND OFF</button>
 </div>
 
 <script>
@@ -1386,8 +1357,8 @@ body {
 })();
 </script>
 <script>
-/* Background music, muted by default, behind a single note icon (crossed when
- * muted): a playlist that plays through in order and
+/* Background music, off by default, behind one button that reads SOUND OFF or
+ * SOUND ON: a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -1406,7 +1377,7 @@ body {
  * Off is the default, and the choice is remembered. Autoplay is blocked until a
  * gesture, so a returning visitor's stored "on" is attempted rather than
  * assumed: if it is refused, the control waits for their next interaction and
- * honours it then, instead of showing the plain note over silence.
+ * honours it then, instead of showing SOUND ON over silence.
  *
  * There is deliberately no fade. It was written with one and removed: ramping
  * up from zero means the element spends its first moments silent, and Chrome
@@ -1431,7 +1402,7 @@ body {
  * song never plays twice back to back.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
- * row does the control give up and fall back to muted.
+ * row does the control give up and fall back to SOUND OFF.
  */
 (() => {
   const TRACKS = ["https://aienai-admin.github.io/socialnight-holding-page/assets/music/victony-slick.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/bnxn-if-you-like.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/ef-moon-me-gan-gan.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/toye-minz-stay-a-little-longer.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/blaqbonez-asake-ikebe-3000.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/solana-killertunes-okunkun.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/mavo-ice-cream.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/ladipoe-taves-compose.mp3"];
@@ -1486,7 +1457,7 @@ body {
   function paint(on) {
     shown = on;
     toggle.classList.toggle("is-on", on);
-    toggle.setAttribute("aria-pressed", String(on));
+    toggle.textContent = on ? "SOUND ON" : "SOUND OFF";
   }
 
   function paintShuffle() {

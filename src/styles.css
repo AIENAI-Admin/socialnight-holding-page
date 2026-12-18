@@ -464,7 +464,7 @@ body {
   bottom: 18px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   z-index: 3;
   font-family: var(--pixel);
   font-size: 10px;
@@ -485,31 +485,19 @@ body {
   cursor: pointer;
 }
 
-.sound-shuffle {
-  padding: 6px;
-}
-
-/* Padding takes the 23x26 icon to a 35x38 target without scaling the art,
-   which has to stay at 1 unit = 1px to keep its edges crisp. */
+/* Padding grows the tap target without moving the text off the shared
+   baseline. Wide enough that SOUND ON and SOUND OFF don't shift SHUFFLE when
+   the label changes length. */
+.sound-shuffle,
 .sound-toggle {
-  display: block;
   padding: 6px;
-  color: var(--muted);
 }
 
-.sound-icon {
-  display: block;
-  fill: currentColor;
+.sound-toggle {
+  min-width: 10.5em;
+  text-align: right;
 }
 
-.sound-toggle .icon-on,
-.sound-toggle.is-on .icon-muted {
-  display: none;
-}
-
-.sound-toggle.is-on .icon-on {
-  display: inline;
-}
 
 .sound-shuffle.is-current,
 .sound-toggle.is-on {

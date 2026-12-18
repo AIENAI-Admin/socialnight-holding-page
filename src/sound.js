@@ -1,5 +1,5 @@
-/* Background music, muted by default, behind a single note icon (crossed when
- * muted): a playlist that plays through in order and
+/* Background music, off by default, behind one button that reads SOUND OFF or
+ * SOUND ON: a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -18,7 +18,7 @@
  * Off is the default, and the choice is remembered. Autoplay is blocked until a
  * gesture, so a returning visitor's stored "on" is attempted rather than
  * assumed: if it is refused, the control waits for their next interaction and
- * honours it then, instead of showing the plain note over silence.
+ * honours it then, instead of showing SOUND ON over silence.
  *
  * There is deliberately no fade. It was written with one and removed: ramping
  * up from zero means the element spends its first moments silent, and Chrome
@@ -43,7 +43,7 @@
  * song never plays twice back to back.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
- * row does the control give up and fall back to muted.
+ * row does the control give up and fall back to SOUND OFF.
  */
 (() => {
   const TRACKS = "{{TRACKS}}";
@@ -98,7 +98,7 @@
   function paint(on) {
     shown = on;
     toggle.classList.toggle("is-on", on);
-    toggle.setAttribute("aria-pressed", String(on));
+    toggle.textContent = on ? "SOUND ON" : "SOUND OFF";
   }
 
   function paintShuffle() {
