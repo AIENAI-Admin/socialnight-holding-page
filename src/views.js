@@ -32,19 +32,19 @@
     },
     {
       time: "3:40PM",
-      title: "Game 1 — Sabi",
+      title: "Game 1: Sabi",
       detail: "Guess what the crowd said · the more popular, the more it’s worth",
       duration: "30 min",
     },
     {
       time: "4:10PM",
-      title: "Game 2 — Memory Match",
+      title: "Game 2: Memory Match",
       detail: "Flip and pair the tiles · the grid grows, the peek gets shorter",
       duration: "25 min",
     },
     {
       time: "4:35PM",
-      title: "Game 3 — Imposter",
+      title: "Game 3: Imposter",
       detail: "Peak-energy closer for the games section",
       duration: "30 min",
     },
