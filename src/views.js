@@ -38,18 +38,12 @@
     },
     {
       time: "4:10PM",
-      title: "Break & refreshments",
-      detail: "Reset drinks, mingle, catch breath",
-      duration: "15 min",
-    },
-    {
-      time: "4:25PM",
       title: "Game 2 — Memory Match",
       detail: "Flip and pair the tiles · the grid grows, the peek gets shorter",
       duration: "25 min",
     },
     {
-      time: "4:50PM",
+      time: "4:35PM",
       title: "Game 3 — Imposter",
       detail: "Peak-energy closer for the games section",
       duration: "30 min",
