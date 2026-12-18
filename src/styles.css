@@ -486,8 +486,8 @@ body {
 }
 
 /* Padding grows the tap target without moving the text off the shared
-   baseline. Wide enough that SOUND ON and SOUND OFF don't shift SHUFFLE when
-   the label changes length. */
+   baseline. The toggle is wide enough for SOUND OFF, so the shorter SOUND ON
+   doesn't pull the group around when the label changes. */
 .sound-shuffle,
 .sound-toggle {
   padding: 6px;

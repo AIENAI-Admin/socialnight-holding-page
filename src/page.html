@@ -116,14 +116,14 @@
 <!-- Outside both views, like the logo, so it stays reachable on the countdown
      and the run of show alike. -->
 <div class="sound" role="group" aria-label="Music">
-  <!-- An action, not a toggle: every press jumps to a random track. It lights
-       once used to show the playlist is now in random order. -->
-  <button class="sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
   <!-- One button that names the current state and flips it when pressed. The
        state is in the text, so there is no aria-pressed: a label that changes
        alongside a pressed state reads twice. Marked up OFF, which is the
        honest reading if sound.js never runs. -->
   <button class="sound-toggle" type="button" data-sound>SOUND OFF</button>
+  <!-- An action, not a toggle: every press jumps to a random track. It lights
+       once used to show the playlist is now in random order. -->
+  <button class="sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
 </div>
 
 {{SCRIPT}}
