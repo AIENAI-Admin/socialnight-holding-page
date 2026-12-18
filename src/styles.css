@@ -460,8 +460,8 @@ body {
    show alike, and the run of show scrolls underneath it. */
 .sound {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 18px;
+  bottom: 18px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -472,16 +472,11 @@ body {
   letter-spacing: -0.4px;
 }
 
-.sound-label {
-  margin-right: 2px;
-  color: var(--muted);
-}
-
 /* font: inherit doesn't carry letter-spacing, which is not part of the font
-   shorthand, so the buttons would track differently from the label. */
-.sound-opt {
+   shorthand, so the button would track differently from the rest. */
+.sound-shuffle,
+.sound-toggle {
   margin: 0;
-  padding: 0;
   border: 0;
   background: none;
   font: inherit;
@@ -490,31 +485,46 @@ body {
   cursor: pointer;
 }
 
-.sound-opt.is-current {
+.sound-shuffle {
+  padding: 6px;
+}
+
+/* Padding takes the 23x26 icon to a 35x38 target without scaling the art,
+   which has to stay at 1 unit = 1px to keep its edges crisp. */
+.sound-toggle {
+  display: block;
+  padding: 6px;
+  color: var(--muted);
+}
+
+.sound-icon {
+  display: block;
+  fill: currentColor;
+}
+
+.sound-toggle .icon-on,
+.sound-toggle.is-on .icon-muted {
+  display: none;
+}
+
+.sound-toggle.is-on .icon-on {
+  display: inline;
+}
+
+.sound-shuffle.is-current,
+.sound-toggle.is-on {
   color: var(--green);
 }
 
-.sound-opt:hover:not(.is-current) {
+.sound-shuffle:hover:not(.is-current),
+.sound-toggle:hover:not(.is-on) {
   color: #fff;
 }
 
-.sound-opt:focus-visible {
+.sound-shuffle:focus-visible,
+.sound-toggle:focus-visible {
   outline: 2px solid var(--green);
-  outline-offset: 4px;
-}
-
-/* A rule rather than a character: its height is then set in pixels and doesn't
-   drift with the font's line box. */
-.sound-sep {
-  width: 1px;
-  height: 12px;
-  background: #3a3a3a;
-}
-
-/* Set apart from OFF | ON by space rather than another rule: it is a modifier,
-   not a third choice in the same set. */
-.sound-shuffle {
-  margin-left: 14px;
+  outline-offset: 0;
 }
 
 /* Painted by src/lasers.js. Shares the grid's stacking band but comes later in

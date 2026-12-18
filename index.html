@@ -470,8 +470,8 @@ body {
    show alike, and the run of show scrolls underneath it. */
 .sound {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 18px;
+  bottom: 18px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -482,16 +482,11 @@ body {
   letter-spacing: -0.4px;
 }
 
-.sound-label {
-  margin-right: 2px;
-  color: var(--muted);
-}
-
 /* font: inherit doesn't carry letter-spacing, which is not part of the font
-   shorthand, so the buttons would track differently from the label. */
-.sound-opt {
+   shorthand, so the button would track differently from the rest. */
+.sound-shuffle,
+.sound-toggle {
   margin: 0;
-  padding: 0;
   border: 0;
   background: none;
   font: inherit;
@@ -500,31 +495,46 @@ body {
   cursor: pointer;
 }
 
-.sound-opt.is-current {
+.sound-shuffle {
+  padding: 6px;
+}
+
+/* Padding takes the 23x26 icon to a 35x38 target without scaling the art,
+   which has to stay at 1 unit = 1px to keep its edges crisp. */
+.sound-toggle {
+  display: block;
+  padding: 6px;
+  color: var(--muted);
+}
+
+.sound-icon {
+  display: block;
+  fill: currentColor;
+}
+
+.sound-toggle .icon-on,
+.sound-toggle.is-on .icon-muted {
+  display: none;
+}
+
+.sound-toggle.is-on .icon-on {
+  display: inline;
+}
+
+.sound-shuffle.is-current,
+.sound-toggle.is-on {
   color: var(--green);
 }
 
-.sound-opt:hover:not(.is-current) {
+.sound-shuffle:hover:not(.is-current),
+.sound-toggle:hover:not(.is-on) {
   color: #fff;
 }
 
-.sound-opt:focus-visible {
+.sound-shuffle:focus-visible,
+.sound-toggle:focus-visible {
   outline: 2px solid var(--green);
-  outline-offset: 4px;
-}
-
-/* A rule rather than a character: its height is then set in pixels and doesn't
-   drift with the font's line box. */
-.sound-sep {
-  width: 1px;
-  height: 12px;
-  background: #3a3a3a;
-}
-
-/* Set apart from OFF | ON by space rather than another rule: it is a modifier,
-   not a third choice in the same set. */
-.sound-shuffle {
-  margin-left: 14px;
+  outline-offset: 0;
 }
 
 /* Painted by src/lasers.js. Shares the grid's stacking band but comes later in
@@ -646,18 +656,33 @@ body {
 </div>
 
 <!-- Outside both views, like the logo, so it stays reachable on the countdown
-     and the run of show alike. Two buttons rather than one switch: the control
-     shows both choices, so people click the one they want, and on a switch
-     clicking ON while already on would turn the music off. Marked up OFF-first
-     with OFF current, which is the honest reading if sound.js never runs. -->
-<div class="sound" role="group" aria-label="Sound">
-  <span class="sound-label">SOUND</span>
-  <button class="sound-opt is-current" type="button" data-sound="off" aria-pressed="true">OFF</button>
-  <span class="sound-sep" aria-hidden="true"></span>
-  <button class="sound-opt" type="button" data-sound="on" aria-pressed="false">ON</button>
+     and the run of show alike. Shuffle sits left of the note so the note keeps
+     the corner, where a pointer lands without aiming. -->
+<div class="sound" role="group" aria-label="Music">
   <!-- An action, not a toggle: every press jumps to a random track. It lights
        once used to show the playlist is now in random order. -->
-  <button class="sound-opt sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
+  <button class="sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
+  <!-- One toggle on a 23x26 pixel grid, drawn at 1 unit = 1px so every edge
+       lands on a device pixel. Crossed is muted and is the default, which is
+       the honest reading if sound.js never runs; the plain note is playing.
+       The muted note has a one-unit channel cut round the slash so the slash
+       reads as a separate stroke in the same colour. -->
+  <button class="sound-toggle" type="button" data-sound aria-pressed="false" aria-label="Music">
+    <svg class="sound-icon" viewBox="0 0 23 26" width="23" height="26" shape-rendering="crispEdges" aria-hidden="true">
+      <defs>
+        <path id="note" d="M8 0H23V24H21V7H10V16H8Z M2 16H10V18H2Z M0 18H2V24H0Z M4 18H10V20H4Z M2 20H10V24H2Z M2 24H8V26H2Z M15 16H21V18H15Z M13 18H15V24H13Z M17 18H21V20H17Z M15 20H21V24H15Z M15 24H21V26H15Z"/>
+        <mask id="note-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="23" height="26">
+          <rect width="23" height="26" fill="#fff"/>
+          <path d="M-1 1h4v4h-4Z M0 2h4v4h-4Z M1 3h4v4h-4Z M2 4h4v4h-4Z M3 5h4v4h-4Z M4 6h4v4h-4Z M5 7h4v4h-4Z M6 8h4v4h-4Z M7 9h4v4h-4Z M8 10h4v4h-4Z M9 11h4v4h-4Z M10 12h4v4h-4Z M11 13h4v4h-4Z M12 14h4v4h-4Z M13 15h4v4h-4Z M14 16h4v4h-4Z M15 17h4v4h-4Z M16 18h4v4h-4Z M17 19h4v4h-4Z M18 20h4v4h-4Z M19 21h4v4h-4Z M20 22h4v4h-4Z" fill="#000"/>
+        </mask>
+      </defs>
+      <g class="icon-muted">
+        <use href="#note" mask="url(#note-cut)"/>
+        <path d="M0 2h2v2h-2Z M1 3h2v2h-2Z M2 4h2v2h-2Z M3 5h2v2h-2Z M4 6h2v2h-2Z M5 7h2v2h-2Z M6 8h2v2h-2Z M7 9h2v2h-2Z M8 10h2v2h-2Z M9 11h2v2h-2Z M10 12h2v2h-2Z M11 13h2v2h-2Z M12 14h2v2h-2Z M13 15h2v2h-2Z M14 16h2v2h-2Z M15 17h2v2h-2Z M16 18h2v2h-2Z M17 19h2v2h-2Z M18 20h2v2h-2Z M19 21h2v2h-2Z M20 22h2v2h-2Z M21 23h2v2h-2Z"/>
+      </g>
+      <use class="icon-on" href="#note"/>
+    </svg>
+  </button>
 </div>
 
 <script>
@@ -1361,7 +1386,8 @@ body {
 })();
 </script>
 <script>
-/* Background music, off by default: a playlist that plays through in order and
+/* Background music, muted by default, behind a single note icon (crossed when
+ * muted): a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -1380,7 +1406,7 @@ body {
  * Off is the default, and the choice is remembered. Autoplay is blocked until a
  * gesture, so a returning visitor's stored "on" is attempted rather than
  * assumed: if it is refused, the control waits for their next interaction and
- * honours it then, instead of displaying ON over silence.
+ * honours it then, instead of showing the plain note over silence.
  *
  * There is deliberately no fade. It was written with one and removed: ramping
  * up from zero means the element spends its first moments silent, and Chrome
@@ -1390,7 +1416,7 @@ body {
  * be moved to a Web Audio gain node either: MediaElementSource on a
  * cross-origin stream without CORS outputs silence, and these tracks are
  * cross-origin by design. Starting at the target level costs a soft entry;
- * stopping dead is what someone pressing OFF is asking for anyway.
+ * stopping dead is what someone muting is asking for anyway.
  */
 /* SHUFFLE is an action, not a toggle: every press jumps to a random track and
  * the playlist carries on in random order from there. It started as a
@@ -1405,7 +1431,7 @@ body {
  * song never plays twice back to back.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
- * row does the control give up and fall back to OFF.
+ * row does the control give up and fall back to muted.
  */
 (() => {
   const TRACKS = ["https://aienai-admin.github.io/socialnight-holding-page/assets/music/victony-slick.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/bnxn-if-you-like.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/ef-moon-me-gan-gan.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/toye-minz-stay-a-little-longer.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/blaqbonez-asake-ikebe-3000.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/solana-killertunes-okunkun.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/mavo-ice-cream.mp3", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/ladipoe-taves-compose.mp3"];
@@ -1417,9 +1443,7 @@ body {
   const group = document.querySelector(".sound");
   if (!group || !TRACKS.length) return;
 
-  const options = new Map(
-    [...group.querySelectorAll("[data-sound]")].map((b) => [b.dataset.sound, b])
-  );
+  const toggle = group.querySelector("[data-sound]");
   const shuffleButton = group.querySelector("[data-shuffle]");
 
   let audio = null;
@@ -1428,7 +1452,7 @@ body {
   // between a click and play() resolving, this is already true.
   let wanted = false;
   // Bumped on every change of intent. A play() that resolves after the visitor
-  // has asked for silence checks this and stands down rather than painting ON
+  // has asked for silence checks this and stands down rather than showing it playing
   // over their decision.
   let gen = 0;
   let current = -1;
@@ -1454,12 +1478,15 @@ body {
     }
   };
 
+  // What the control shows, which a click acts on. Separate from `wanted`: a
+  // restore refused by the autoplay policy is wanted but shown muted, and a
+  // click then means "play", not "stop".
+  let shown = false;
+
   function paint(on) {
-    for (const [name, button] of options) {
-      const isCurrent = (name === "on") === on;
-      button.classList.toggle("is-current", isCurrent);
-      button.setAttribute("aria-pressed", String(isCurrent));
-    }
+    shown = on;
+    toggle.classList.toggle("is-on", on);
+    toggle.setAttribute("aria-pressed", String(on));
   }
 
   function paintShuffle() {
@@ -1543,7 +1570,7 @@ body {
     play(false, gen);
   }
 
-  /* `asked` separates a click on ON from a restore on load. A click gets
+  /* `asked` separates a click to unmute from a restore on load. A click gets
    * optimistic feedback, because play() doesn't resolve until audio actually
    * starts and over a few MB that is a visible wait in which the control would
    * feel dead. A restore gets none, because it is expected to be refused. */
@@ -1597,8 +1624,7 @@ body {
     if (audio) audio.pause();
   }
 
-  options.get("on").addEventListener("click", () => start(true));
-  options.get("off").addEventListener("click", stop);
+  toggle.addEventListener("click", () => (shown ? stop() : start(true)));
   if (shuffleButton) {
     shuffleButton.addEventListener("click", () => {
       if (!shuffled) {
@@ -1607,7 +1633,7 @@ body {
         paintShuffle();
       }
       if (!audio || TRACKS.length < 2) return;
-      // Playing: cut to the new track now. Off: queue it, so the next ON starts
+      // Playing: cut to the new track now. Off: queue it, so the next unmute starts
       // somewhere new rather than resuming the old song.
       if (wanted) advance();
       else load(nextIndex());

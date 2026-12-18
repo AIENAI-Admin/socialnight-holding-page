@@ -1,4 +1,5 @@
-/* Background music, off by default: a playlist that plays through in order and
+/* Background music, muted by default, behind a single note icon (crossed when
+ * muted): a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -17,7 +18,7 @@
  * Off is the default, and the choice is remembered. Autoplay is blocked until a
  * gesture, so a returning visitor's stored "on" is attempted rather than
  * assumed: if it is refused, the control waits for their next interaction and
- * honours it then, instead of displaying ON over silence.
+ * honours it then, instead of showing the plain note over silence.
  *
  * There is deliberately no fade. It was written with one and removed: ramping
  * up from zero means the element spends its first moments silent, and Chrome
@@ -27,7 +28,7 @@
  * be moved to a Web Audio gain node either: MediaElementSource on a
  * cross-origin stream without CORS outputs silence, and these tracks are
  * cross-origin by design. Starting at the target level costs a soft entry;
- * stopping dead is what someone pressing OFF is asking for anyway.
+ * stopping dead is what someone muting is asking for anyway.
  */
 /* SHUFFLE is an action, not a toggle: every press jumps to a random track and
  * the playlist carries on in random order from there. It started as a
@@ -42,7 +43,7 @@
  * song never plays twice back to back.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
- * row does the control give up and fall back to OFF.
+ * row does the control give up and fall back to muted.
  */
 (() => {
   const TRACKS = "{{TRACKS}}";
@@ -54,9 +55,7 @@
   const group = document.querySelector(".sound");
   if (!group || !TRACKS.length) return;
 
-  const options = new Map(
-    [...group.querySelectorAll("[data-sound]")].map((b) => [b.dataset.sound, b])
-  );
+  const toggle = group.querySelector("[data-sound]");
   const shuffleButton = group.querySelector("[data-shuffle]");
 
   let audio = null;
@@ -65,7 +64,7 @@
   // between a click and play() resolving, this is already true.
   let wanted = false;
   // Bumped on every change of intent. A play() that resolves after the visitor
-  // has asked for silence checks this and stands down rather than painting ON
+  // has asked for silence checks this and stands down rather than showing it playing
   // over their decision.
   let gen = 0;
   let current = -1;
@@ -91,12 +90,15 @@
     }
   };
 
+  // What the control shows, which a click acts on. Separate from `wanted`: a
+  // restore refused by the autoplay policy is wanted but shown muted, and a
+  // click then means "play", not "stop".
+  let shown = false;
+
   function paint(on) {
-    for (const [name, button] of options) {
-      const isCurrent = (name === "on") === on;
-      button.classList.toggle("is-current", isCurrent);
-      button.setAttribute("aria-pressed", String(isCurrent));
-    }
+    shown = on;
+    toggle.classList.toggle("is-on", on);
+    toggle.setAttribute("aria-pressed", String(on));
   }
 
   function paintShuffle() {
@@ -180,7 +182,7 @@
     play(false, gen);
   }
 
-  /* `asked` separates a click on ON from a restore on load. A click gets
+  /* `asked` separates a click to unmute from a restore on load. A click gets
    * optimistic feedback, because play() doesn't resolve until audio actually
    * starts and over a few MB that is a visible wait in which the control would
    * feel dead. A restore gets none, because it is expected to be refused. */
@@ -234,8 +236,7 @@
     if (audio) audio.pause();
   }
 
-  options.get("on").addEventListener("click", () => start(true));
-  options.get("off").addEventListener("click", stop);
+  toggle.addEventListener("click", () => (shown ? stop() : start(true)));
   if (shuffleButton) {
     shuffleButton.addEventListener("click", () => {
       if (!shuffled) {
@@ -244,7 +245,7 @@
         paintShuffle();
       }
       if (!audio || TRACKS.length < 2) return;
-      // Playing: cut to the new track now. Off: queue it, so the next ON starts
+      // Playing: cut to the new track now. Off: queue it, so the next unmute starts
       // somewhere new rather than resuming the old song.
       if (wanted) advance();
       else load(nextIndex());
