@@ -1394,9 +1394,11 @@ body {
  */
 /* Shuffle draws from a bag: every track plays once, in random order, before any
  * repeats, and the bag is refilled without the track that just finished so the
- * same song never plays twice back to back. Toggling it changes what plays
- * next, not what is playing now, so the music is never cut mid-song. Like the
- * sound choice, it is remembered.
+ * same song never plays twice back to back. Turning it on while music is
+ * playing jumps straight to a random track, because a press that changed
+ * nothing audible read as broken. Turning it off leaves the current song
+ * playing and carries on in order from there. Like the sound choice, it is
+ * remembered.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
  * row does the control give up and fall back to OFF.
@@ -1602,7 +1604,10 @@ body {
   options.get("on").addEventListener("click", () => start(true));
   options.get("off").addEventListener("click", stop);
   if (shuffleButton) {
-    shuffleButton.addEventListener("click", () => setShuffle(!shuffled));
+    shuffleButton.addEventListener("click", () => {
+      setShuffle(!shuffled);
+      if (shuffled && wanted && audio && TRACKS.length > 1) advance();
+    });
   }
 
   shuffled = recall(SHUFFLE_KEY) === "on";
