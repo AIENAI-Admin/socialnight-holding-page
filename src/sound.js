@@ -29,13 +29,17 @@
  * cross-origin by design. Starting at the target level costs a soft entry;
  * stopping dead is what someone pressing OFF is asking for anyway.
  */
-/* Shuffle draws from a bag: every track plays once, in random order, before any
- * repeats, and the bag is refilled without the track that just finished so the
- * same song never plays twice back to back. Turning it on while music is
- * playing jumps straight to a random track, because a press that changed
- * nothing audible read as broken. Turning it off leaves the current song
- * playing and carries on in order from there. Like the sound choice, it is
- * remembered.
+/* SHUFFLE is an action, not a toggle: every press jumps to a random track and
+ * the playlist carries on in random order from there. It started as a
+ * remembered on/off toggle, and that failed twice over. Turning it on only
+ * changed what played next, so a press mid-song did nothing audible; and once
+ * it was remembered as on, the first press of a later visit turned it off,
+ * so it took two presses to hear anything. Nobody at a social night is after
+ * strict album order, so there is no way back to it short of a reload.
+ *
+ * Random order draws from a bag: every track plays once before any repeats,
+ * and the bag is refilled without the track that just finished so the same
+ * song never plays twice back to back.
  *
  * A track that fails to load is skipped. Only when every track has failed in a
  * row does the control give up and fall back to OFF.
@@ -43,7 +47,6 @@
 (() => {
   const TRACKS = "{{TRACKS}}";
   const KEY = "aienai-sound";
-  const SHUFFLE_KEY = "aienai-shuffle";
   // Background level. The tracks are mastered loud, so they carry the room
   // from down here.
   const VOLUME = 0.3;
@@ -99,15 +102,8 @@
   function paintShuffle() {
     if (!shuffleButton) return;
     shuffleButton.classList.toggle("is-current", shuffled);
-    shuffleButton.setAttribute("aria-pressed", String(shuffled));
   }
 
-  function setShuffle(on) {
-    shuffled = on;
-    bag = [];
-    paintShuffle();
-    remember(SHUFFLE_KEY, on ? "on" : "off");
-  }
 
   function refillBag() {
     bag = TRACKS.map((_, i) => i).filter((i) => i !== current || TRACKS.length === 1);
@@ -242,12 +238,22 @@
   options.get("off").addEventListener("click", stop);
   if (shuffleButton) {
     shuffleButton.addEventListener("click", () => {
-      setShuffle(!shuffled);
-      if (shuffled && wanted && audio && TRACKS.length > 1) advance();
+      if (!shuffled) {
+        shuffled = true;
+        bag = [];
+        paintShuffle();
+      }
+      if (!audio || TRACKS.length < 2) return;
+      // Playing: cut to the new track now. Off: queue it, so the next ON starts
+      // somewhere new rather than resuming the old song.
+      if (wanted) advance();
+      else load(nextIndex());
     });
   }
 
-  shuffled = recall(SHUFFLE_KEY) === "on";
-  paintShuffle();
+  // Clears the preference the old toggle stored, which nothing reads now.
+  try {
+    localStorage.removeItem("aienai-shuffle");
+  } catch {}
   if (recall(KEY) === "on") start(false);
 })();

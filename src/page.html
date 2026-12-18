@@ -123,9 +123,9 @@
   <button class="sound-opt is-current" type="button" data-sound="off" aria-pressed="true">OFF</button>
   <span class="sound-sep" aria-hidden="true"></span>
   <button class="sound-opt" type="button" data-sound="on" aria-pressed="false">ON</button>
-  <!-- A toggle, not a pair: it is a modifier on the music rather than a choice
-       between two states, and it can be set before the music is on. -->
-  <button class="sound-opt sound-shuffle" type="button" data-shuffle aria-pressed="false">SHUFFLE</button>
+  <!-- An action, not a toggle: every press jumps to a random track. It lights
+       once used to show the playlist is now in random order. -->
+  <button class="sound-opt sound-shuffle" type="button" data-shuffle>SHUFFLE</button>
 </div>
 
 {{SCRIPT}}
