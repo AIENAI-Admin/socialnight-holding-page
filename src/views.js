@@ -6,7 +6,7 @@
  * The intro enters from above and exits below, so it only ever drifts
  * downwards. That needs two distinct off states, hence the is-leaving class.
  *
- * The run of show is the People & Operations programme for 1 October 2026.
+ * The run of show is the People & Operations programme for 18 December 2026.
  * Durations chain into the following start time everywhere except the welcome,
  * which leaves five minutes of slack before the icebreaker, so start times are
  * authored rather than derived.
@@ -27,8 +27,8 @@
     },
     {
       time: "3:25PM",
-      title: "Icebreaker",
-      detail: "Two Truths & a Lie · quick-fire round",
+      title: "Guess who",
+      detail: "Think you know the team? Time to prove it.",
       duration: "15 min",
     },
     {
@@ -54,12 +54,6 @@
       title: "Game 3 — Imposter",
       detail: "Peak-energy closer for the games section",
       duration: "30 min",
-    },
-    {
-      time: "5:20PM",
-      title: "Scores & EOQ moment",
-      detail: "Team scores tallied · EOQ winner announced · winning team prize",
-      duration: "20 min",
     },
     {
       time: "5:40PM",

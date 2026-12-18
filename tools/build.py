@@ -4,7 +4,7 @@ The page is handed around as a standalone file and gets opened from contexts tha
 don't resolve relative URLs, so nothing may reference an external resource: CSS,
 fonts, logo and grid script all get embedded.
 
-The one exception is the music track, which is fetched over the network. It is
+The one exception is the music, which is fetched over the network. It is
 too large to inline and nothing depends on it, so it stays an absolute URL: the
 page renders and the countdown runs identically without it.
 
@@ -12,6 +12,8 @@ Run after any edit to src/.
 """
 
 import base64
+import json
+import os
 import pathlib
 import re
 
@@ -31,12 +33,28 @@ SCRIPTS = (
     "views.js",
 )
 
-# The one thing the page does not inline. At 2.1MB the track would add ~2.9MB of
-# base64 to a 142KB file, charged to every visitor whether or not they turn the
-# music on, so it is served from the Pages host instead. Absolute, because the
-# standalone copy of this page gets opened without a base URL and a relative
-# path would silently resolve to nothing. Change this if the repo moves.
-TRACK_URL = "https://aienai-admin.github.io/socialnight-holding-page/assets/music.mp3"
+# The one thing the page does not inline: the music. Eight tracks at ~26MB would
+# add ~35MB of base64 to a 150KB file, charged to every visitor whether or not
+# they turn the music on, so they are served from the Pages host instead.
+# Absolute, because the standalone copy of this page gets opened without a base
+# URL and a relative path would silently resolve to nothing. Change this if the
+# repo moves. TRACK_BASE can be overridden from the environment to test against
+# local files before the tracks are pushed.
+TRACK_BASE = os.environ.get(
+    "TRACK_BASE", "https://aienai-admin.github.io/socialnight-holding-page/assets/music/"
+)
+
+# Playlist order when shuffle is off. Each name is a file in assets/music/.
+TRACKS = (
+    "victony-slick.mp3",
+    "bnxn-if-you-like.mp3",
+    "ef-moon-me-gan-gan.mp3",
+    "toye-minz-stay-a-little-longer.mp3",
+    "blaqbonez-asake-ikebe-3000.mp3",
+    "solana-killertunes-okunkun.mp3",
+    "mavo-ice-cream.mp3",
+    "ladipoe-taves-compose.mp3",
+)
 
 
 def b64(path):
@@ -77,7 +95,12 @@ def main():
     # URI because it is handed to decodeAudioData, not to a src attribute.
     scripts = scripts.replace("{{CLICK_DOWN}}", b64(ASSETS / "click-down.wav"))
     scripts = scripts.replace("{{CLICK_UP}}", b64(ASSETS / "click-up.wav"))
-    scripts = scripts.replace("{{TRACK_URL}}", TRACK_URL)
+    missing = [t for t in TRACKS if not (ASSETS / "music" / t).is_file()]
+    if missing:
+        raise SystemExit(f"tracks not in assets/music/: {missing}")
+    scripts = scripts.replace(
+        '"{{TRACKS}}"', json.dumps([TRACK_BASE + t for t in TRACKS])
+    )
     html = html.replace("{{SCRIPT}}", scripts)
 
     leftover = re.findall(r"\{\{[^}]+\}\}", html)

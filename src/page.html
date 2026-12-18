@@ -91,7 +91,7 @@
 </main>
 
 <section class="schedule view" id="schedule">
-  <h2 class="schedule-title" data-focus tabindex="-1">Q3 Socials</h2>
+  <h2 class="schedule-title" data-focus tabindex="-1">Q4 Socials</h2>
 
   <div class="schedule-table">
     <div class="schedule-head">
@@ -123,6 +123,9 @@
   <button class="sound-opt is-current" type="button" data-sound="off" aria-pressed="true">OFF</button>
   <span class="sound-sep" aria-hidden="true"></span>
   <button class="sound-opt" type="button" data-sound="on" aria-pressed="false">ON</button>
+  <!-- A toggle, not a pair: it is a modifier on the music rather than a choice
+       between two states, and it can be set before the music is on. -->
+  <button class="sound-opt sound-shuffle" type="button" data-shuffle aria-pressed="false">SHUFFLE</button>
 </div>
 
 {{SCRIPT}}

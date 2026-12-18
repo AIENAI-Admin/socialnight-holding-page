@@ -511,6 +511,12 @@ body {
   background: #3a3a3a;
 }
 
+/* Set apart from OFF | ON by space rather than another rule: it is a modifier,
+   not a third choice in the same set. */
+.sound-shuffle {
+  margin-left: 14px;
+}
+
 /* Painted by src/lasers.js. Shares the grid's stacking band but comes later in
    the document, so the beams sit in front of the floor and behind the content
    without either needing its own z-index. */

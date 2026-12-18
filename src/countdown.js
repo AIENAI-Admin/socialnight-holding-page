@@ -1,4 +1,4 @@
-/* Counts down to 15:00 WAT on 1 October 2026. WAT is UTC+1 with no DST, so the
+/* Counts down to 16:00 WAT on 18 December 2026. WAT is UTC+1 with no DST, so the
  * target is a fixed instant and the page shows the same remaining time in every
  * timezone.
  *
@@ -13,7 +13,7 @@
  * can't get stuck.
  */
 (() => {
-  const TARGET = Date.UTC(2026, 9, 1, 14, 0, 0);
+  const TARGET = Date.UTC(2026, 11, 18, 15, 0, 0);
   const PREVIEW_HASH = "#intro-end";
 
   const headline = document.querySelector(".headline");
