@@ -26,8 +26,8 @@
     },
     {
       time: "3:25PM",
-      title: "Guess who",
-      detail: "Think you know the team? Time to prove it.",
+      title: "Icebreaker",
+      detail: "Guess who · Think you know the team? Time to prove it.",
       duration: "15 min",
     },
     {

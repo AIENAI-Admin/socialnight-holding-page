@@ -515,6 +515,14 @@ body {
   outline-offset: 0;
 }
 
+/* A rule rather than a "|" character: its height is then set in pixels and
+   doesn't drift with the pixel font's line box. */
+.sound-sep {
+  width: 1px;
+  height: 12px;
+  background: #3a3a3a;
+}
+
 /* Painted by src/lasers.js. Shares the grid's stacking band but comes later in
    the document, so the beams sit in front of the floor and behind the content
    without either needing its own z-index. */
