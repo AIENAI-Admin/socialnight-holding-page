@@ -1,5 +1,5 @@
-/* Background music, on by default, behind one button that reads SOUND OFF or
- * SOUND ON: a playlist that plays through in order and
+/* Background music, on by default, behind one button that reads SOUND: OFF or
+ * SOUND: ON, a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -99,7 +99,7 @@
   function paint(on) {
     shown = on;
     toggle.classList.toggle("is-on", on);
-    toggle.textContent = on ? "SOUND ON" : "SOUND OFF";
+    toggle.textContent = on ? "SOUND: ON" : "SOUND: OFF";
   }
 
   function paintShuffle() {

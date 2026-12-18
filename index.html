@@ -504,7 +504,7 @@ body {
 }
 
 .sound-toggle {
-  min-width: 10.5em;
+  min-width: 11em;
   text-align: right;
 }
 
@@ -658,7 +658,7 @@ body {
        state is in the text, so there is no aria-pressed: a label that changes
        alongside a pressed state reads twice. Marked up OFF, which is the
        honest reading if sound.js never runs. -->
-  <button class="sound-toggle" type="button" data-sound>SOUND OFF</button>
+  <button class="sound-toggle" type="button" data-sound>SOUND: OFF</button>
   <span class="sound-sep" aria-hidden="true"></span>
   <!-- An action, not a toggle: every press jumps to a random track. It lights
        once used to show the playlist is now in random order. -->
@@ -1366,8 +1366,8 @@ body {
 })();
 </script>
 <script>
-/* Background music, on by default, behind one button that reads SOUND OFF or
- * SOUND ON: a playlist that plays through in order and
+/* Background music, on by default, behind one button that reads SOUND: OFF or
+ * SOUND: ON, a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
  * The tracks are referenced by URL rather than inlined. They come to ~26MB,
@@ -1467,7 +1467,7 @@ body {
   function paint(on) {
     shown = on;
     toggle.classList.toggle("is-on", on);
-    toggle.textContent = on ? "SOUND ON" : "SOUND OFF";
+    toggle.textContent = on ? "SOUND: ON" : "SOUND: OFF";
   }
 
   function paintShuffle() {
