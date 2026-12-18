@@ -1709,9 +1709,8 @@ body {
  * downwards. That needs two distinct off states, hence the is-leaving class.
  *
  * The run of show is the People & Operations programme for 18 December 2026.
- * Durations chain into the following start time everywhere except the welcome,
- * which leaves five minutes of slack before the icebreaker, so start times are
- * authored rather than derived.
+ * Start times are authored rather than derived, so check that each duration
+ * still runs into the next start when either changes.
  */
 (() => {
   const SEGMENTS = [
@@ -1725,7 +1724,7 @@ body {
       time: "3:10PM",
       title: "Welcome & house rules",
       detail: "Ayo opens · teams, scoring, prizes",
-      duration: "10 min",
+      duration: "15 min",
     },
     {
       time: "3:25PM",
