@@ -1357,7 +1357,7 @@ body {
 })();
 </script>
 <script>
-/* Background music, off by default, behind one button that reads SOUND OFF or
+/* Background music, on by default, behind one button that reads SOUND OFF or
  * SOUND ON: a playlist that plays through in order and
  * wraps, or in a random order when SHUFFLE is on.
  *
@@ -1365,8 +1365,8 @@ body {
  * so inlining would make every visitor pay for audio most of them never turn
  * on. The URL is absolute rather than
  * relative because the standalone file gets opened from contexts with no base
- * URL, where a relative path silently resolves to nothing. Nothing is fetched
- * until someone asks for sound.
+ * URL, where a relative path silently resolves to nothing. Nothing beyond the
+ * first track is fetched until it is due to play.
  *
  * An <audio> element, not decodeAudioData. Web Audio decodes to uncompressed
  * Float32, so a three-minute track at 44.1kHz stereo would sit resident at ~60MB, and
@@ -1374,10 +1374,11 @@ body {
  * for. click.js is the opposite case and correctly uses Web Audio: its sounds
  * are milliseconds long and have to land on the exact edge of a press.
  *
- * Off is the default, and the choice is remembered. Autoplay is blocked until a
- * gesture, so a returning visitor's stored "on" is attempted rather than
- * assumed: if it is refused, the control waits for their next interaction and
- * honours it then, instead of showing SOUND ON over silence.
+ * On is the default, and the choice is remembered. Browsers block autoplay
+ * with sound until a gesture, so "on" is attempted rather than assumed: if it
+ * is refused, the control shows SOUND OFF and the visitor's first tap or key
+ * press anywhere starts the music, instead of showing SOUND ON over silence.
+ * Only someone who has pressed SOUND ON then SOUND OFF stays silent.
  *
  * There is deliberately no fade. It was written with one and removed: ramping
  * up from zero means the element spends its first moments silent, and Chrome
@@ -1503,7 +1504,13 @@ body {
     removeEventListener("keydown", wake);
   }
 
-  function wake() {
+  // A press on the toggle itself is left to its click handler. Starting here
+  // too made one tap count twice: pointerdown started the music, play()
+  // resolved and painted SOUND ON before the click landed, and the click then
+  // read that as a request to stop. Staying armed costs nothing, because the
+  // click's start() disarms.
+  function wake(event) {
+    if (toggle.contains(event.target)) return;
     disarm();
     start(false);
   }
@@ -1615,7 +1622,8 @@ body {
   try {
     localStorage.removeItem("aienai-shuffle");
   } catch {}
-  if (recall(KEY) === "on") start(false);
+  // On unless this visitor has turned it off before.
+  if (recall(KEY) !== "off") start(false);
 })();
 </script>
 <script>
